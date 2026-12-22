@@ -37,7 +37,7 @@ export default function PrylKort({
                 disabled={!pryl.ledig || lanad}
                 onClick={() => onLana(pryl)}
             >
-                {lanad ? 'I dein lista' : 'Låna'}
+                {lanad ? 'I din lista' : 'Låna'}
             </Button>
             {/* Favoritknapp: pressed berättar om den är nedtryckt. onClick anropar funktionen vi fick som prop. */}
             <Button
