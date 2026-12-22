@@ -26,7 +26,19 @@
 11. Knapp för att ta bort raden ("Ta bort") – Skapa en Button med etikett Ta bort: ${pryl.namn} som skickar dispatch({ typ: "taBort", id: pryl.id }).
 12. Visa totalsumman efter </ul> – Lägg till <p><strong>Totalt: {formatPris(totalSumma(lan))}</strong></p> nedanför listan men fortfarande inuti <Card>.
 13. Knapp för att tömma allt ("Töm listan") – Lägg till en sista Button längst ner i kortet som anropar dispatch({ typ: "tomma" }).
-import type { Lan, LanAction } from '../types.ts' */
+import type { Lan, LanAction } from '../types.ts'
+
+En reducer är som en lagerarbetare för din lånelista.
+Istället för att knapparna i Lanelista och Prylar  ändrar i listan (lan), skickar de beställning (dispatch) Ta bort / låna
+som talar om vad användaren gjorde. Reducern (lanReducer) tar emot beställningen och räknar ut hur den nya listan ska se ut.
+
+• Komponenterna beställer (dispatch): När du klickar på +, Ta bort eller Låna skickas ett meddelande/ action, tex { typ: "taBort", id: 2 }.
+Komponenten bryr sig inte om hur listan uppdateras.
+• Reducern utför reglerna (lanReducer): Den tar den nuvarande listan + meddelandet, kollar i sin switch-sats vilken regel som gäller (t.ex. "antal dagar får aldrig bli mer än 14" eller "samma pryl får inte läggas till två gånger"), och bygger en helt ny lista.
+• All logik på ett ställe: Eftersom all kod som ändrar listan ligger samlad i en enda ren funktion utan React-kod, är det superenkelt att läsa reglerna och testa dem med Vitest.
+
+
+*/
 
 import Card from './Card.tsx'
 import Button from './Button.tsx'
